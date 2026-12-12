@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Excelente: aprendé Excel jugando</title>
+<meta name="claude:search" content="Juego para aprender Excel paso a paso con un simulador de planilla en el navegador. Trece lecciones guiadas con una mascota que da pistas, felicita y muestra cómo se hace: celdas, fórmulas, funciones, ordenar, filtrar, formato condicional y gráficos. Interfaz verde y rosa parecida a Excel real, con práctica libre, chuleta de atajos y diploma final.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+<!-- ================= INICIO ================= -->
+<div id="home" class="screen on">
+  <header class="hero">
+    <div class="hero-in">
+      <div>
+        <div class="brand"><span class="logo">X</span> Excelente</div>
+        <h1>Aprendé Excel <em>jugando</em>, paso a paso</h1>
+        <p class="lead">Sos la tesorera de 4°B y el curso junta plata para el viaje de egresadas. Con la ayuda de Celi vas a organizar las ventas en una planilla igualita a Excel real.</p>
+        <div class="cta">
+          <button class="bigbtn" id="cta-main" data-go="continue">Empezar la primera lección</button>
+          <button class="ghost" data-go="practice">Práctica libre</button>
+        </div>
+        <div class="prog-pill" id="prog-pill"></div>
+        <p class="small-note">💻 Se juega mejor en una compu con mouse y teclado, igual que Excel real.</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="mini-sheet">
+          <div class="ms-top"><i></i><i></i><i></i>&nbsp;Viaje de egresadas 4°B.xlsx</div>
+          <table>
+            <tr><th>Vendedora</th><th>Producto</th><th>Cant.</th><th>Total</th></tr>
+            <tr><td>Cami</td><td>Cookies</td><td class="n">20</td><td class="n hi">$ 16.000</td></tr>
+            <tr><td>Valen</td><td>Brownies</td><td class="n">12</td><td class="n hi">$ 14.400</td></tr>
+            <tr><td>Martina</td><td>Brownies</td><td class="n">10</td><td class="n hi">$ 12.000</td></tr>
+            <tr><td>Sofi</td><td>Velas</td><td class="n lo">3</td><td class="n">$ 10.500</td></tr>
+            <tr><td>Juli</td><td>Llaveros</td><td class="n">3</td><td class="n">$ 6.000</td></tr>
+            <tr><td colspan="3"><b>=SUMA(G2:G21)</b></td><td class="n"><b>$ 156.500</b></td></tr>
+          </table>
+        </div>
+        <div class="mini-chart"><b>Ventas por vendedora</b><div class="bars"><span style="height:92%;background:#E8467F"></span><span style="height:86%;background:#26A065"></span><span style="height:66%;background:#6F52E0"></span><span style="height:76%;background:#FFC83D"></span><span style="height:70%;background:#3BA7D8"></span><span style="height:58%;background:#E8684A"></span></div></div>
+        <div class="hero-celi" id="hero-celi"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="story">
+      <div><b>Una planilla de verdad</b><span>Misma cinta de opciones, pestañas y botones que Excel. Lo que aprendés acá lo hacés igual en tu compu.</span></div>
+      <div><b>Celi te lleva de la mano</b><span>Te explica cada paso, te da pistas si te trabás y hasta te muestra cómo se hace.</span></div>
+      <div><b>Siempre los mismos datos</b><span>Las ventas del curso: sumás, ordenás, filtrás y graficás la misma tabla de principio a fin.</span></div>
+    </div>
+    <div id="mods"></div>
+    <div class="extras">
+      <button class="xcard a" data-go="practice"><span class="ico"><svg width="34" height="34" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="#6F52E0" stroke-width="2"/><path d="M3 9h18M9 4v16" stroke="#6F52E0" stroke-width="2"/></svg></span><span><h3>Práctica libre</h3><p>La planilla completa para probar lo que quieras, con 8 retos sorpresa.</p></span></button>
+      <button class="xcard b" data-go="cheat"><span class="ico"><svg width="34" height="34" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5z" fill="none" stroke="#C92E66" stroke-width="2" stroke-linejoin="round"/><path d="M8 11h8M8 15h8M8 7h4" stroke="#C92E66" stroke-width="2" stroke-linecap="round"/></svg></span><span><h3>Chuleta de Excel</h3><p>Atajos, funciones, dónde está cada botón y qué significa cada error.</p></span></button>
+    </div>
+    <footer>Excelente · simulador educativo de planillas. Los datos de ventas son de ejemplo. Tu progreso se guarda en este navegador.</footer>
+  </main>
+</div>
+
+<!-- ================= LECCIÓN ================= -->
+<div id="play" class="screen">
+  <div class="phead">
+    <button class="back" data-go="home" aria-label="Volver al mapa">← Mapa</button>
+    <div class="lt"></div>
+    <div class="sp"></div>
+    <div class="pbar" aria-hidden="true"><i></i></div>
+    <button class="cheat" data-go="cheat">Chuleta</button>
+  </div>
+  <div class="pmain">
+    <div class="xlhost"><div id="xlroot"></div></div>
+    <aside class="tutor" aria-live="polite">
+      <div class="t-scroll">
+        <div class="t-celi"><div class="celi-host"></div><div class="bubble"></div></div>
+        <div class="t-step"><span class="t-count"></span><span class="dots"></span></div>
+        <h2 class="t-title"></h2>
+        <div class="t-text"></div>
+        <div class="t-quiz"></div>
+        <details class="t-tip" open><summary><span class="xi">X</span>Así es en Excel real</summary><div></div></details>
+        <div class="t-fb"></div>
+        <div class="t-hints"></div>
+      </div>
+      <div class="t-actions">
+        <div class="t-help">
+          <button class="tbtn" data-t="hint"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="lbl">Pista</span></button>
+          <button class="tbtn" data-t="show"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>Mostrame dónde</button>
+          <button class="tbtn" data-t="demo"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>Mostrame cómo</button>
+        </div>
+        <button class="nextbtn" data-t="next">Siguiente →</button>
+        <div class="waitnote"></div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<script src="js/formula.js"></script>
+<script src="js/model.js"></script>
+<script src="js/xl.js"></script>
+<script src="js/data.js"></script>
+<script src="js/driver.js"></script>
+<script src="js/lessons.js"></script>
+<script src="js/tutor.js"></script>
+</body>
+</html>
